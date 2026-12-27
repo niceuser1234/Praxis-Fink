@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Klaus Fink – Orthopäde Mölln | Schmerztherapie &amp; Diagnostik</title>
-<meta name="description" content="Orthopädische Praxis in Mölln seit 2003. Dr. Klaus Fink behandelt Rücken-, Gelenk- und Schmerzbeschwerden. Jetzt Termin online buchen via Doctolib." />
+<meta name="description" content="Orthopädische Praxis in Mölln seit 2003. Klaus Fink behandelt Rücken-, Gelenk- und Schmerzbeschwerden. Jetzt Termin online buchen via Doctolib." />
 
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -187,7 +187,7 @@
   <div class="flex items-center justify-center px-5 sm:px-8 pb-16 lg:py-16 lg:pl-8 lg:pr-[max(3rem,calc(50vw-37rem))]">
    <div class="relative w-[56%] max-w-[315px] lg:w-full lg:max-w-[405px]">
     <div class="aspect-[5/6] rounded-[28px] overflow-hidden bg-slate-200 ring-1 ring-black/5 shadow-[0_1px_2px_rgba(24,22,19,0.06),0_8px_16px_-4px_rgba(24,22,19,0.10),0_24px_48px_-12px_rgba(24,22,19,0.18),0_48px_96px_-24px_rgba(8,55,51,0.35)]">
-      <img src="Klaus Portrait.jpeg" alt="Dr. Klaus Fink, Orthopäde in Mölln" class="w-full h-full object-cover object-[50%_20%]">
+      <img src="Klaus Portrait.jpeg" alt="Klaus Fink, Orthopäde in Mölln" class="w-full h-full object-cover object-[50%_20%]">
     </div>
     <div class="relative left-1/2 -translate-x-1/2 -mt-14 w-max lg:absolute lg:-left-9 lg:translate-x-0 lg:bottom-8 lg:mt-0 rounded-xl bg-white/95 backdrop-blur px-4 py-3.5 ring-1 ring-black/5 shadow-[0_10px_24px_-8px_rgba(24,22,19,0.22),0_2px_5px_rgba(24,22,19,0.06)]">
       <div class="flex items-center justify-between gap-3 mb-1">
@@ -588,32 +588,32 @@ HOURS.forEach(([day, time], i) => {
 (function () {
   const now = new Date();
   const timeNum = now.getHours() * 60 + now.getMinutes();
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
   let open = false;
+  let status = "Heute geschlossen"; // Wochenende oder Urlaub
   if (isOpenToday) {
-    for (const slot of todayData[1].split(' · ')) {
-      const [s, e] = slot.split(' – ').map(t => {
-        const [h, m] = t.split(':').map(Number); return h * 60 + m;
-      });
-      if (timeNum >= s && timeNum < e) { open = true; break; }
-    }
+    const slots = todayData[1].split(' · ').map(slot => slot.split(' – '));
+    open = slots.some(([from, to]) => timeNum >= toMin(from) && timeNum < toMin(to));
+    const next = slots.find(([from]) => timeNum < toMin(from));
+    status = open ? "Jetzt geöffnet" : next ? `Öffnet um ${next[0]} Uhr` : "Jetzt geschlossen";
   }
 
   document.getElementById("fact-today-hours").textContent =
     isVacation ? "Urlaub" : todayData[1].replace(" · ", ", ");
-  document.getElementById("fact-today-status").textContent = open ? "Jetzt geöffnet" : "Heute geschlossen";
+  document.getElementById("fact-today-status").textContent = status;
   if (open) return;
 
   const heroBadge = document.getElementById("hero-status-badge");
   heroBadge.classList.replace("bg-brand-100", "bg-slate-100");
   heroBadge.classList.replace("text-brand-900", "text-slate-600");
   document.getElementById("hero-status-dot").classList.replace("bg-brand", "bg-slate-400");
-  document.getElementById("hero-status-text").textContent = "Heute geschlossen";
+  document.getElementById("hero-status-text").textContent = status;
 
   const hoursBadge = document.getElementById("hours-open-badge");
   hoursBadge.classList.replace("bg-brand-300", "bg-white/15");
   hoursBadge.classList.replace("text-brand-900", "text-white");
   document.getElementById("hours-open-dot").classList.replace("bg-brand-900", "bg-white/60");
-  document.getElementById("hours-open-text").textContent = "Heute geschlossen";
+  document.getElementById("hours-open-text").textContent = status;
 })();
 
 // ─── Mobile menu ───────────────────────────────────────────────
