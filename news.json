@@ -1,5 +1,11 @@
 [
   {
+    "type": "urlaub",
+    "date": "bis 10.01.",
+    "title": "Praxis bis 10. Januar geschlossen",
+    "body": "Die Praxis ist bis einschließlich Sonntag, 10. Januar 2027 geschlossen. Ab Montag, 11. Januar sind wir wieder für Sie da."
+  },
+  {
     "type": "barriere",
     "date": "aktuell",
     "title": "Eingeschränkte Barrierefreiheit",

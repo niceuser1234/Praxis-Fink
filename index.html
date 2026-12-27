@@ -551,15 +551,15 @@
 const HOURS = [
   ["Montag",     "08:00 – 12:00 · 13:00 – 15:00"],
   ["Dienstag",   "08:00 – 12:00 · 13:00 – 15:00"],
-  ["Mittwoch",   "08:00 – 13:00"],
+  ["Mittwoch",   "08:00 – 12:00"],
   ["Donnerstag", "08:00 – 13:00 · 14:00 – 17:00"],
-  ["Freitag",    "08:00 – 13:00"],
+  ["Freitag",    "08:00 – 12:00"],
   ["Samstag",    "geschlossen"],
   ["Sonntag",    "geschlossen"],
 ];
 
 // ─── Compute today ─────────────────────────────────────────────
-const VACATION_UNTIL = "2026-05-25"; // set to null or "" to disable
+const VACATION_UNTIL = "2027-01-10"; // letzter geschlossener Tag; set to null or "" to disable
 const todayIdx = (new Date().getDay() + 6) % 7; // 0=Mon
 const todayData = HOURS[todayIdx];
 const todayStr = new Date().toISOString().split('T')[0];
